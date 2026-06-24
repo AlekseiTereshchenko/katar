@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Требования к чекам в Катаре</title>
+    <meta
+      name="description"
+      content="Практический разбор требований к кассовым чекам в Катаре: реквизиты, язык, налоги, sweetened drinks и шаблон чека."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <div class="page-shell article-page">
+      <header class="site-header">
+        <a class="brand" href="../index.html">Катар</a>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a href="../index.html#articles">Все статьи</a>
+          <a href="trebovaniya-k-chekam.md">Markdown</a>
+          <a href="https://github.com/AlekseiTereshchenko/katar">GitHub</a>
+        </nav>
+      </header>
+
+      <main class="article-layout">
+        <header class="article-header">
+          <div>
+            <p class="eyebrow">24 июня 2026 · POS · Retail Compliance</p>
+            <h1>Требования к чекам в Катаре</h1>
+          </div>
+          <p class="lede">
+            По состоянию на 24 июня 2026 года в официальных источниках Катара не найден аналог
+            российской обязательной онлайн-фискализации касс. Для розницы важнее другое: выдать
+            покупателю понятный чек или инвойс с обязательными реквизитами, поддержать арабский
+            язык и обеспечить нормальный учет документов.
+          </p>
+        </header>
+
+        <nav class="anchor-nav" aria-label="Разделы статьи">
+          <a href="#meaning">Что это значит</a>
+          <a href="#answers">Уточнения</a>
+          <a href="#checklist">Чек-лист</a>
+          <a href="#template">Шаблон чека</a>
+          <a href="#sources">Источники</a>
+        </nav>
+
+        <section class="article-section" id="meaning">
+          <h2>Что это значит для магазина</h2>
+          <ul>
+            <li>Чек или инвойс лучше делать в формате <code>Arabic + English</code>.</li>
+            <li>В документе должны быть реквизиты продавца, дата, описание товара или услуги, единица продажи, количество и цена в катарских риалах.</li>
+            <li>Для отдельных товаров могут требоваться дополнительные сведения: серийный номер, комплектность или отметка о том, что товар бывший в употреблении.</li>
+            <li>Цена должна быть заранее и ясно показана покупателю, а кассовая цена должна совпадать с объявленной.</li>
+            <li>Помимо печати чека нужен электронный архив и возможность быстро выгружать документы.</li>
+          </ul>
+        </section>
+
+        <section class="article-section" id="answers">
+          <h2>Ответы на уточняющие вопросы</h2>
+          <h3>Нужна ли специальная бумага или специальный принтер</h3>
+          <p>
+            В просмотренных официальных материалах не найдено требования к специальной фискальной
+            бумаге, фискальному накопителю или специальной модели принтера. На практике это
+            означает, что обычный POS-принтер подходит, если магазин выдает полноценный чек или
+            инвойс с нужными реквизитами и сохраняет копии документов.
+          </p>
+          <p>
+            Важно не путать чек магазина со слипом банковского терминала. Слип эквайринга сам по
+            себе не заменяет чек или инвойс продавца.
+          </p>
+
+          <h3>Нужно ли показывать ставку и сумму налога в чеке</h3>
+          <p>
+            Для обычного розничного чека отдельная строка со ставкой и суммой <code>VAT</code> по
+            найденным материалам не требуется. На дату публикации этой статьи Катар не применяет
+            <code>VAT</code>.
+          </p>
+          <p>
+            При этом налоги в стране есть. Для бизнеса это в первую очередь <code>income tax</code>,
+            а для отдельных категорий товаров действует <code>excise tax</code>.
+          </p>
+
+          <h3>Что значит отдельный контур для excise tax на sweetened drinks</h3>
+          <p>
+            Для части напитков налоговый вопрос начинается не на кассе в момент продажи, а раньше,
+            на уровне импорта, производства или выпуска товара в оборот. Для POS это значит не
+            столько "добавить налог в чек", сколько "уметь доказуемо учитывать такие товары
+            отдельно".
+          </p>
+          <p>Если в ассортименте есть подакцизные напитки, POS-система должна:</p>
+          <ul>
+            <li>помечать такие SKU как подакцизные;</li>
+            <li>хранить категорию товара и применимую ставку;</li>
+            <li>отдельно вести продажи и движение таких товаров;</li>
+            <li>хранить связь с входящими инвойсами и другими подтверждающими документами;</li>
+            <li>выгружать отчеты по товарам, количеству и розничной цене за период.</li>
+          </ul>
+        </section>
+
+        <section class="article-section" id="checklist">
+          <h2>Практический чек-лист запуска POS в Катаре</h2>
+          <ol>
+            <li>Настроить чек в формате <code>Arabic + English</code>.</li>
+            <li>Добавить в шаблон чека название магазина, адрес, номер документа и дату продажи.</li>
+            <li>Печатать по каждой позиции название товара, единицу продажи, количество, цену за единицу и итог по строке.</li>
+            <li>Выводить все суммы в <code>QAR</code>.</li>
+            <li>Добавить поля для серийного номера и статуса <code>new / used</code> там, где это применимо.</li>
+            <li>Хранить электронные копии чеков и инвойсов.</li>
+            <li>Подготовить выгрузку документов и операций для бухгалтерии и налогового консультанта.</li>
+            <li>Настроить отдельный признак для подакцизных SKU.</li>
+            <li>Подготовить отдельный отчет по продажам подакцизных товаров.</li>
+            <li>Проверить перед запуском сценарии продажи, возврата, скидки, оплаты картой и продажи подакцизного товара.</li>
+          </ol>
+        </section>
+
+        <section class="article-section" id="template">
+          <h2>Шаблон чека</h2>
+          <div class="template-box">
+            <pre><code>اسم المتجر / Store Name
+رقم السجل التجاري / CR No.: __________
+العنوان / Address: ____________________
+الهاتف / Phone: _______________________
+
+فاتورة / INVOICE
+رقم الفاتورة / Invoice No.: ___________
+التاريخ / Date: ___ / ___ / ______  ____:____
+ميعاد التسليم / Delivery Date: __________________
+
+الوصف / Description
+الوحدة / Unit
+الكمية / Qty
+سعر الوحدة (ر.ق) / Unit Price (QAR)
+الإجمالي (ر.ق) / Line Total (QAR)
+
+1. _________________________________
+   _________________________________
+   Qty: ____   Unit: ____   Price: ______   Total: ______
+
+2. _________________________________
+   _________________________________
+   Qty: ____   Unit: ____   Price: ______   Total: ______
+
+حالة السلعة / Item Condition: جديد New / مستعمل Used
+الرقم التسلسلي / Serial No.: ______________________
+
+الإجمالي الفرعي / Subtotal: __________ QAR
+الخصم / Discount: __________________ QAR
+الإجمالي النهائي / Grand Total: _____ QAR
+
+طريقة الدفع / Payment Method: Cash / Card / Other
+ملاحظة / Note: Price in QAR. Excise included where applicable.
+شامل الضريبة الانتقائية عند الاقتضاء
+
+توقيع أو ختم المزود / Supplier Signature or Stamp:
+____________________________________</code></pre>
+          </div>
+        </section>
+
+        <section class="article-section" id="sources">
+          <h2>Источники</h2>
+          <ol class="source-list">
+            <li><a href="https://www.moci.gov.qa/downloads/ConsumerRightsGuide.pdf">Ministry of Commerce and Industry: Consumer Rights Guide</a></li>
+            <li><a href="https://gta.gov.qa/en/investors-guide">General Tax Authority: Investors Guide / FAQ</a></li>
+            <li><a href="https://gta.gov.qa/assets/pdf/Income%20Tax%20Law%20EN%202024.pdf">GTA: Income Tax Law and Executive Regulations 2024</a></li>
+            <li><a href="https://gta.gov.qa/assets/pdf/Excise%20Tax%20Law%20EN%202024.pdf">GTA: Excise Tax Law and Executive Regulations 2024</a></li>
+          </ol>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
